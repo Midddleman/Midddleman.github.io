@@ -396,12 +396,14 @@ function showModal(name, info) {
           </div>
         `;
       }).join('');
+      const location = r.location ? `<span class="record-location">📍${escapeHtml(r.location)}</span>` : "";
       const duration = r.duration ? `<span class="duration">⏱${r.duration}</span>` : '';
       return `
         <div class="record-item">
           <div class="record-head">
             <span>${date}</span>
             ${duration}
+            ${location}
           </div>
           <div class="record-players">${players}</div>
         </div>
