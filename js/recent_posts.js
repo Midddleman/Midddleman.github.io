@@ -12,10 +12,10 @@ async function loadRecentPosts() {
         );
     });
 
-    // ✅ 按时间排序并取前 5 篇
+    // 按时间排序，最多展示三篇。
     const posts = boardgamePosts
       .sort((a, b) => new Date(b.date) - new Date(a.date))
-      .slice(0, 10);
+      .slice(0, 3);
 
     const container = document.getElementById('recent-posts');
     container.innerHTML = '';

@@ -506,18 +506,45 @@ body{
 }
 
 .boardgame-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
+  gap: 0.85rem;
   margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(0, 183, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
 }
 
-.boardgame-meta span {
-  border: 1px solid rgba(0, 183, 255, 0.35);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.25);
+.boardgame-meta-group + .boardgame-meta-group {
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.boardgame-meta-heading {
+  margin-bottom: 0.45rem;
+  color: #8fe6ff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.boardgame-meta-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.boardgame-meta-items > span {
   color: #f7f3df;
-  padding: 0.3rem 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .boardgame-meta-items {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
 }
 
 /* 集石风格人数方块：灰色未支持、青色可玩、橙色最佳 */
@@ -1269,6 +1296,73 @@ footer.footer a,
   overflow-x: auto;
   padding: 1rem 0;
   scroll-behavior: smooth;
+}
+
+/* 三篇近作与一张随机发现卡，共用首屏空间。 */
+.boardgame-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 1.15fr);
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+
+.boardgame-articles { min-width: 0; }
+.boardgame-articles #recent-posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: visible;
+}
+.boardgame-articles .post-card-horizontal {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.boardgame-articles .post-inner { min-width: 0; width: 100%; }
+.boardgame-articles .post-inner h3 { max-width: 100%; }
+
+.boardgame-insight {
+  min-width: 0;
+  color: #eee;
+}
+.insight-card {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  min-height: 130px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: #383e48;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.insight-top { display: flex; align-items: center; gap: 0.6rem; }
+.insight-top h2 { white-space: nowrap; }
+.insight-top button {
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: #00b7ff;
+  padding: 0.25rem 0.35rem;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.insight-top button:hover { background: rgba(0, 183, 255, 0.1); }
+.insight-top button:focus-visible { outline: 2px solid #00b7ff; outline-offset: 2px; }
+.insight-top button:disabled { opacity: 0.5; cursor: default; }
+#insight-content { display: flow-root; }
+.insight-kind { display: inline-block; color: #aaa; font-size: 0.75rem; line-height: 1.6; }
+.insight-value { float: right; color: #00b7ff; font-size: 1.4rem; font-weight: 700; line-height: 1.2; margin-left: 0.75rem; }
+#insight-content .insight-title { clear: both; font-size: 0.95rem; font-weight: 600; color: #eee; margin: 0.5rem 0 0.3rem; padding: 0; border: 0; line-height: 1.5; }
+#insight-content .insight-title::after { display: none; }
+#insight-content .insight-detail { color: #ccc; font-size: 0.8rem; line-height: 1.65; margin: 0; }
+@media (max-width: 1100px) {
+  .boardgame-editorial { grid-template-columns: minmax(0, 1fr) 300px; }
+  .boardgame-articles #recent-posts { display: flex; overflow-x: auto; }
+  .boardgame-articles .post-card-horizontal { flex: 0 0 260px; }
+}
+@media (max-width: 720px) {
+  .boardgame-editorial { grid-template-columns: 1fr; gap: 0.75rem; }
 }
 
 /* 卡片外观 */

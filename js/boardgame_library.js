@@ -153,6 +153,7 @@ async function loadBoardgames() {
   setupModal();
   setupHeadToHead(playData);
   setupGameRecommendation(libraryData, allGames);
+  setupBoardgameInsights(allGames, libraryData, playData);
 }
 
 function setupRecentGames(games, container) {
@@ -359,17 +360,32 @@ function showModal(name, info) {
     : '未知';
   const metadata = `
     <div class="boardgame-meta">
-      <span>${price}</span>
-      <span>${pricePerPlay}</span>
-      <span>${pricePerHour}</span>
-      <span>${pricePerPersonHour}</span>
-      <span>${stars}</span>
-      <span>${weight}</span>
-      <span>${info.acquired || '入库时间未知'}</span>
-      <span>First Play ${firstDate}</span>
-      <span>Last Play ${lastDate}</span>
-      <span>类别：${escapeHtml(info.category || '未分类')}</span>
-      <span>模式：${escapeHtml(info.mode || '未知')}</span>
+      <section class="boardgame-meta-group" aria-label="游戏信息">
+        <div class="boardgame-meta-heading">游戏信息</div>
+        <div class="boardgame-meta-items">
+          <span>评分：${stars}</span>
+          <span>${weight}</span>
+          <span>类别：${escapeHtml(info.category || '未分类')}</span>
+          <span>模式：${escapeHtml(info.mode || '未知')}</span>
+        </div>
+      </section>
+      <section class="boardgame-meta-group" aria-label="费用">
+        <div class="boardgame-meta-heading">费用</div>
+        <div class="boardgame-meta-items">
+          <span>购入价格：${price}</span>
+          <span>${pricePerPlay}</span>
+          <span>${pricePerHour}</span>
+          <span>${pricePerPersonHour}</span>
+        </div>
+      </section>
+      <section class="boardgame-meta-group" aria-label="时间">
+        <div class="boardgame-meta-heading">时间</div>
+        <div class="boardgame-meta-items">
+          <span>入库：${escapeHtml(info.acquired || '未知')}</span>
+          <span>首次游玩：${firstDate}</span>
+          <span>最近游玩：${lastDate}</span>
+        </div>
+      </section>
     </div>
   `;
   const playerCounts = renderPlayerCountPanel(info);
